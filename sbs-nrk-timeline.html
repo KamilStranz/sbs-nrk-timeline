@@ -5,30 +5,43 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ukrainian Unmanned Systems — SBS/NRK Timeline & Scale</title>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; }
+    :root {
+      --cream:#FFF8F0; --cream-mid:#F5EDE2; --cream-dark:#E8DDD0;
+      --navy:#0D2B3E; --navy-mid:#1A4A6B; --salmon:#C3553A; --salmon-light:#E8A090;
+      --green:#2E7D5B; --gold:#C99A3A; --muted:#9E8E7E; --text:#3D3428;
+      --serif:'Libre Baskerville',Georgia,serif;
+      --sans:'Source Sans 3',system-ui,-apple-system,sans-serif;
+      --mono:'IBM Plex Mono',monospace;
+    }
     body {
-      background: #0d1117;
-      color: #c9d1d9;
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      font-family: var(--sans);
       margin: 0;
       padding: 24px;
       font-size: 14px;
       line-height: 1.5;
     }
-    h1 { color: #58a6ff; font-size: 1.5em; margin-bottom: 4px; }
-    h2 { color: #58a6ff; font-size: 1.1em; margin: 0 0 12px 0; border-bottom: 1px solid #21262d; padding-bottom: 6px; }
-    .subtitle { color: #8b949e; font-size: 0.85em; margin-top: 0; margin-bottom: 24px; }
+    h1 { font-family: var(--serif); color: var(--navy); font-size: 1.6em; font-weight: 700; margin-bottom: 4px; }
+    h2 { font-family: var(--serif); color: var(--navy); font-size: 1.15em; font-weight: 700; margin: 0 0 12px 0; border-bottom: 2px solid var(--navy); padding-bottom: 6px; }
+    .subtitle { font-family: var(--mono); color: var(--muted); font-size: 0.8em; letter-spacing: 0.3px; margin-top: 0; margin-bottom: 24px; }
     .date-badge {
       display: inline-block;
-      background: #21262d;
-      color: #58a6ff;
-      font-size: 0.75em;
-      padding: 2px 8px;
-      border-radius: 4px;
-      margin-left: 8px;
+      background: var(--navy);
+      color: var(--cream);
+      font-family: var(--mono);
+      font-size: 0.62em;
+      padding: 3px 9px;
+      border-radius: 3px;
+      margin-left: 10px;
       vertical-align: middle;
-      font-weight: normal;
+      font-weight: 500;
+      letter-spacing: 0.5px;
     }
 
     /* ── KEY FIGURES ── */
@@ -39,23 +52,24 @@
       margin-bottom: 28px;
     }
     .kpi {
-      background: #161b22;
-      border: 1px solid #30363d;
-      border-radius: 8px;
+      background: var(--cream-mid);
+      border: 1px solid var(--cream-dark);
+      border-top: 3px solid var(--navy);
+      border-radius: 6px;
       padding: 14px 16px;
       text-align: center;
     }
-    .kpi-num { font-size: 2em; font-weight: 700; color: #58a6ff; line-height: 1.1; }
-    .kpi-num.green { color: #3fb950; }
-    .kpi-num.orange { color: #ffa657; }
-    .kpi-num.red { color: #f78166; }
-    .kpi-label { font-size: 0.72em; color: #8b949e; margin-top: 4px; }
+    .kpi-num { font-family: var(--mono); font-size: 1.9em; font-weight: 500; color: var(--navy); line-height: 1.1; }
+    .kpi-num.green { color: var(--green); }
+    .kpi-num.orange { color: var(--salmon); }
+    .kpi-num.red { color: var(--salmon); }
+    .kpi-label { font-size: 0.72em; color: var(--muted); margin-top: 6px; line-height: 1.4; }
 
     /* ── SECTION ── */
     .section {
-      background: #161b22;
-      border: 1px solid #30363d;
-      border-radius: 8px;
+      background: var(--cream-mid);
+      border: 1px solid var(--cream-dark);
+      border-radius: 6px;
       padding: 20px;
       margin-bottom: 20px;
     }
@@ -74,7 +88,7 @@
       top: 32px;
       left: 0; right: 0;
       height: 2px;
-      background: linear-gradient(90deg, #2ea043 0%, #388bfd 40%, #db6d28 70%, #f78166 100%);
+      background: linear-gradient(90deg, var(--navy-mid) 0%, var(--navy) 45%, var(--salmon) 100%);
       z-index: 0;
     }
     .tl-item {
@@ -94,20 +108,20 @@
       width: 18px;
       height: 18px;
       border-radius: 50%;
-      border: 3px solid #0d1117;
-      background: #388bfd;
+      border: 3px solid var(--cream);
+      background: var(--navy);
     }
-    .tl-dot.ugv { background: #3fb950; }
-    .tl-dot.invasion { background: #f78166; width: 22px; height: 22px; top: 20px; }
-    .tl-dot.sbo { background: #d2a8ff; }
-    .tl-dot.key { background: #ffa657; }
+    .tl-dot.ugv { background: var(--green); }
+    .tl-dot.invasion { background: var(--salmon); width: 22px; height: 22px; top: 20px; }
+    .tl-dot.sbo { background: var(--navy-mid); }
+    .tl-dot.key { background: var(--gold); }
 
-    .tl-date { font-size: 0.72em; font-weight: 700; color: #c9d1d9; margin-bottom: 5px; }
-    .tl-text { font-size: 0.65em; color: #8b949e; line-height: 1.35; }
+    .tl-date { font-family: var(--mono); font-size: 0.7em; font-weight: 500; color: var(--navy); margin-bottom: 5px; }
+    .tl-text { font-size: 0.65em; color: var(--muted); line-height: 1.4; }
 
     .tl-legend {
       display: flex; flex-wrap: wrap; gap: 14px;
-      margin-top: 10px; font-size: 0.72em; color: #8b949e;
+      margin-top: 10px; font-size: 0.72em; color: var(--muted);
     }
     .tl-legend span { display: flex; align-items: center; gap: 6px; }
     .tl-legend .dot {
@@ -122,12 +136,12 @@
       margin-bottom: 20px;
     }
     .chart-box {
-      background: #161b22;
-      border: 1px solid #30363d;
-      border-radius: 8px;
+      background: var(--cream-mid);
+      border: 1px solid var(--cream-dark);
+      border-radius: 6px;
       padding: 16px;
     }
-    .chart-box h3 { font-size: 0.9em; color: #58a6ff; margin: 0 0 12px 0; }
+    .chart-box h3 { font-family: var(--serif); font-size: 0.92em; font-weight: 700; color: var(--navy); margin: 0 0 12px 0; }
     .chart-box canvas { max-height: 240px; }
 
     /* ── RADAR SECTION ── */
@@ -139,27 +153,29 @@
 
     /* ── ADOPTION TABLE ── */
     table { width: 100%; border-collapse: collapse; font-size: 0.8em; }
-    th { background: #21262d; color: #8b949e; font-weight: 600; text-align: left; padding: 6px 10px; }
-    td { padding: 5px 10px; border-bottom: 1px solid #21262d; color: #c9d1d9; }
+    th { background: var(--navy); color: var(--cream); font-family: var(--mono); font-weight: 500; font-size: 0.92em; text-align: left; padding: 7px 10px; letter-spacing: 0.3px; }
+    td { padding: 6px 10px; border-bottom: 1px solid var(--cream-dark); color: var(--text); }
     tr:last-child td { border-bottom: none; }
-    tr:hover td { background: #1c2128; }
+    tbody tr:hover td { background: var(--cream-dark); }
     .badge {
-      display: inline-block; padding: 1px 6px; border-radius: 4px;
-      font-size: 0.75em; font-weight: 600;
+      display: inline-block; padding: 2px 7px; border-radius: 3px;
+      font-family: var(--mono); font-size: 0.78em; font-weight: 500;
     }
-    .badge.fast { background: #1a4c1a; color: #3fb950; }
-    .badge.med { background: #1f3e00; color: #7ee787; }
-    .badge.slow { background: #4a2400; color: #ffa657; }
-    .badge.open { background: #2e1b00; color: #ffa657; }
-    .badge.na { background: #21262d; color: #8b949e; }
+    .badge.fast { background: rgba(46,125,91,0.16); color: var(--green); }
+    .badge.med { background: rgba(46,125,91,0.10); color: var(--green); }
+    .badge.slow { background: rgba(195,85,58,0.15); color: var(--salmon); }
+    .badge.open { background: rgba(201,154,58,0.18); color: #a87f23; }
+    .badge.na { background: var(--cream-dark); color: var(--muted); }
 
     footer {
       margin-top: 24px;
-      font-size: 0.7em;
-      color: #484f58;
-      border-top: 1px solid #21262d;
+      font-size: 0.72em;
+      color: var(--muted);
+      border-top: 1px solid var(--cream-dark);
       padding-top: 10px;
+      line-height: 1.5;
     }
+    footer strong { color: var(--navy); }
 
     @media (max-width: 700px) {
       .chart-grid, .bottom-grid { grid-template-columns: 1fr; }
@@ -169,7 +185,7 @@
 </head>
 <body>
 
-<a href="sbs-nrk-timeline-pl.html" title="Wersja polska" style="position:fixed;top:12px;right:16px;z-index:1000;background:#21262d;color:#58a6ff;border:1px solid #30363d;border-radius:6px;padding:4px 11px;font-size:0.8em;font-weight:600;text-decoration:none;font-family:'Segoe UI',system-ui,sans-serif;">PL ▸</a>
+<a href="sbs-nrk-timeline-pl.html" title="Wersja polska" style="position:fixed;top:12px;right:16px;z-index:1000;background:#0D2B3E;color:#FFF8F0;border:1px solid #0D2B3E;border-radius:5px;padding:5px 12px;font-size:0.78em;font-weight:500;letter-spacing:0.5px;text-decoration:none;font-family:'IBM Plex Mono',monospace;">PL ▸</a>
 
 <h1>Ukrainian Unmanned Systems <span class="date-badge">June 2026</span></h1>
 <p class="subtitle">SBS (Unmanned Systems Forces) / NRK (Ground Robotic Complexes) — Evolution from Birth to Present</p>
@@ -317,11 +333,11 @@
     </div>
   </div>
   <div class="tl-legend">
-    <span><div class="dot" style="background:#388bfd"></div> General milestone</span>
-    <span><div class="dot" style="background:#f78166"></div> Invasion / major inflection</span>
-    <span><div class="dot" style="background:#3fb950"></div> NRK / UGV milestone</span>
-    <span><div class="dot" style="background:#d2a8ff"></div> SBO / institutional</span>
-    <span><div class="dot" style="background:#ffa657"></div> Capability / technology</span>
+    <span><div class="dot" style="background:#0D2B3E"></div> General milestone</span>
+    <span><div class="dot" style="background:#C3553A"></div> Invasion / major inflection</span>
+    <span><div class="dot" style="background:#2E7D5B"></div> NRK / UGV milestone</span>
+    <span><div class="dot" style="background:#1A4A6B"></div> SBO / institutional</span>
+    <span><div class="dot" style="background:#C99A3A"></div> Capability / technology</span>
   </div>
 </div>
 
@@ -421,8 +437,8 @@
       </tr>
     </tbody>
   </table>
-  <p style="font-size:0.78em;color:#8b949e;margin:12px 0 0;">
-    <strong style="color:#c9d1d9;">Ground-robot (NRK) generations &amp; range — per "Stark", Jun 2026:</strong> a typical combat NRK (not FPV) — gen-1 (2024) ≈ $10K; gen-2 ≈ ₴1M (~$24K) — better drivetrain, digital comms, and the minimum required drive range rose from <strong>20 km to 40 km</strong>. Starlink moves the control point tens of km back, but the platform must still be physically delivered ~15 km to the mission point.
+  <p style="font-size:0.78em;color:var(--muted);margin:12px 0 0;">
+    <strong style="color:var(--navy);">Ground-robot (NRK) generations &amp; range — per "Stark", Jun 2026:</strong> a typical combat NRK (not FPV) — gen-1 (2024) ≈ $10K; gen-2 ≈ ₴1M (~$24K) — better drivetrain, digital comms, and the minimum required drive range rose from <strong>20 km to 40 km</strong>. Starlink moves the control point tens of km back, but the platform must still be physically delivered ~15 km to the mission point.
   </p>
 </div>
 
@@ -432,11 +448,11 @@
 </footer>
 
 <script>
-  const GRID_COLOR = '#21262d';
-  const TICK_COLOR = '#8b949e';
+  const GRID_COLOR = '#E8DDD0';
+  const TICK_COLOR = '#9E8E7E';
   const baseOpts = {
     responsive: true,
-    plugins: { legend: { labels: { color: '#c9d1d9', font: { size: 11 } } } },
+    plugins: { legend: { labels: { color: '#3D3428', font: { size: 11 } } } },
     scales: {
       x: { ticks: { color: TICK_COLOR }, grid: { color: GRID_COLOR } },
       y: { ticks: { color: TICK_COLOR }, grid: { color: GRID_COLOR } }
@@ -451,7 +467,7 @@
       datasets: [{
         label: 'FPV/strike UAV (units/year)',
         data: [150000, 500000, 1200000, 2000000, 3500000],
-        backgroundColor: ['#1f4e8c','#1f6feb','#388bfd','#58a6ff','#79c0ff'],
+        backgroundColor: ['#8FA8B8','#5E8197','#356076','#1A4A6B','#0D2B3E'],
         borderRadius: 4
       }]
     },
@@ -472,7 +488,7 @@
       datasets: [{
         label: 'NRK/UGV — operational / contracted',
         data: [20, 300, 3000, 50000],
-        backgroundColor: ['#196c2e','#2ea043','#3fb950','#56d364'],
+        backgroundColor: ['#9CC4B0','#5DA384','#2E7D5B','#1C5640'],
         borderRadius: 4
       }]
     },
@@ -494,30 +510,31 @@
         {
           label: 'FPV Drone',
           data: [95, 5, 5, 5, 90, 95],
-          backgroundColor: 'rgba(88,166,255,0.15)',
-          borderColor: '#58a6ff',
-          pointBackgroundColor: '#58a6ff',
+          backgroundColor: 'rgba(26,74,107,0.12)',
+          borderColor: '#1A4A6B',
+          pointBackgroundColor: '#1A4A6B',
           pointRadius: 4
         },
         {
           label: 'NRK / UGV',
           data: [35, 95, 95, 90, 45, 20],
-          backgroundColor: 'rgba(63,185,80,0.15)',
-          borderColor: '#3fb950',
-          pointBackgroundColor: '#3fb950',
+          backgroundColor: 'rgba(46,125,91,0.14)',
+          borderColor: '#2E7D5B',
+          pointBackgroundColor: '#2E7D5B',
           pointRadius: 4
         }
       ]
     },
     options: {
       responsive: true,
-      plugins: { legend: { labels: { color: '#c9d1d9', font: { size: 11 } } } },
+      plugins: { legend: { labels: { color: '#3D3428', font: { size: 11 } } } },
       scales: {
         r: {
           min: 0, max: 100,
-          ticks: { color: '#8b949e', backdropColor: 'transparent', stepSize: 25 },
-          grid: { color: '#30363d' },
-          pointLabels: { color: '#c9d1d9', font: { size: 10 } }
+          ticks: { color: '#9E8E7E', backdropColor: 'transparent', stepSize: 25 },
+          grid: { color: '#E8DDD0' },
+          angleLines: { color: '#E8DDD0' },
+          pointLabels: { color: '#0D2B3E', font: { size: 10 } }
         }
       }
     }
@@ -530,8 +547,8 @@
       labels: ['Logistics & Evacuation', 'Engineering (mining, obstacles)', 'Combat (kamikaze + turreted)'],
       datasets: [{
         data: [95, 3, 2],
-        backgroundColor: ['#58a6ff','#3fb950','#f78166'],
-        borderColor: '#0d1117',
+        backgroundColor: ['#1A4A6B','#2E7D5B','#C3553A'],
+        borderColor: '#FFF8F0',
         borderWidth: 3,
         hoverOffset: 8
       }]
@@ -539,7 +556,7 @@
     options: {
       responsive: true,
       plugins: {
-        legend: { position: 'bottom', labels: { color: '#c9d1d9', font: { size: 11 }, padding: 14 } },
+        legend: { position: 'bottom', labels: { color: '#3D3428', font: { size: 11 }, padding: 14 } },
         tooltip: { callbacks: { label: c => ` ${c.label}: ${c.raw}% of missions` } }
       }
     }
