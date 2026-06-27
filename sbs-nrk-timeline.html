@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ukrainian Unmanned Systems — SBS/NRK Timeline & Scale</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      background: #0d1117;
+      color: #c9d1d9;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      margin: 0;
+      padding: 24px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    h1 { color: #58a6ff; font-size: 1.5em; margin-bottom: 4px; }
+    h2 { color: #58a6ff; font-size: 1.1em; margin: 0 0 12px 0; border-bottom: 1px solid #21262d; padding-bottom: 6px; }
+    .subtitle { color: #8b949e; font-size: 0.85em; margin-top: 0; margin-bottom: 24px; }
+    .date-badge {
+      display: inline-block;
+      background: #21262d;
+      color: #58a6ff;
+      font-size: 0.75em;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-left: 8px;
+      vertical-align: middle;
+      font-weight: normal;
+    }
+
+    /* ── KEY FIGURES ── */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .kpi {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 8px;
+      padding: 14px 16px;
+      text-align: center;
+    }
+    .kpi-num { font-size: 2em; font-weight: 700; color: #58a6ff; line-height: 1.1; }
+    .kpi-num.green { color: #3fb950; }
+    .kpi-num.orange { color: #ffa657; }
+    .kpi-num.red { color: #f78166; }
+    .kpi-label { font-size: 0.72em; color: #8b949e; margin-top: 4px; }
+
+    /* ── SECTION ── */
+    .section {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    /* ── TIMELINE ── */
+    .tl-scroll { overflow-x: auto; padding-bottom: 4px; }
+    .tl-track {
+      display: flex;
+      align-items: flex-start;
+      min-width: 1200px;
+      padding: 12px 0 8px;
+      position: relative;
+    }
+    .tl-line {
+      position: absolute;
+      top: 32px;
+      left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #2ea043 0%, #388bfd 40%, #db6d28 70%, #f78166 100%);
+      z-index: 0;
+    }
+    .tl-item {
+      flex: 1;
+      min-width: 110px;
+      max-width: 150px;
+      position: relative;
+      padding: 52px 6px 0;
+      text-align: center;
+      z-index: 1;
+    }
+    .tl-dot {
+      position: absolute;
+      top: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 3px solid #0d1117;
+      background: #388bfd;
+    }
+    .tl-dot.ugv { background: #3fb950; }
+    .tl-dot.invasion { background: #f78166; width: 22px; height: 22px; top: 20px; }
+    .tl-dot.sbo { background: #d2a8ff; }
+    .tl-dot.key { background: #ffa657; }
+
+    .tl-date { font-size: 0.72em; font-weight: 700; color: #c9d1d9; margin-bottom: 5px; }
+    .tl-text { font-size: 0.65em; color: #8b949e; line-height: 1.35; }
+
+    .tl-legend {
+      display: flex; flex-wrap: wrap; gap: 14px;
+      margin-top: 10px; font-size: 0.72em; color: #8b949e;
+    }
+    .tl-legend span { display: flex; align-items: center; gap: 6px; }
+    .tl-legend .dot {
+      width: 10px; height: 10px; border-radius: 50%; display: inline-block;
+    }
+
+    /* ── CHARTS ── */
+    .chart-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .chart-box {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 8px;
+      padding: 16px;
+    }
+    .chart-box h3 { font-size: 0.9em; color: #58a6ff; margin: 0 0 12px 0; }
+    .chart-box canvas { max-height: 240px; }
+
+    /* ── RADAR SECTION ── */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    /* ── ADOPTION TABLE ── */
+    table { width: 100%; border-collapse: collapse; font-size: 0.8em; }
+    th { background: #21262d; color: #8b949e; font-weight: 600; text-align: left; padding: 6px 10px; }
+    td { padding: 5px 10px; border-bottom: 1px solid #21262d; color: #c9d1d9; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #1c2128; }
+    .badge {
+      display: inline-block; padding: 1px 6px; border-radius: 4px;
+      font-size: 0.75em; font-weight: 600;
+    }
+    .badge.fast { background: #1a4c1a; color: #3fb950; }
+    .badge.med { background: #1f3e00; color: #7ee787; }
+    .badge.slow { background: #4a2400; color: #ffa657; }
+    .badge.open { background: #2e1b00; color: #ffa657; }
+    .badge.na { background: #21262d; color: #8b949e; }
+
+    footer {
+      margin-top: 24px;
+      font-size: 0.7em;
+      color: #484f58;
+      border-top: 1px solid #21262d;
+      padding-top: 10px;
+    }
+
+    @media (max-width: 700px) {
+      .chart-grid, .bottom-grid { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<a href="sbs-nrk-timeline-pl.html" title="Wersja polska" style="position:fixed;top:12px;right:16px;z-index:1000;background:#21262d;color:#58a6ff;border:1px solid #30363d;border-radius:6px;padding:4px 11px;font-size:0.8em;font-weight:600;text-decoration:none;font-family:'Segoe UI',system-ui,sans-serif;">PL ▸</a>
+
+<h1>Ukrainian Unmanned Systems <span class="date-badge">June 2026</span></h1>
+<p class="subtitle">SBS (Unmanned Systems Forces) / NRK (Ground Robotic Complexes) — Evolution from Birth to Present</p>
+
+<!-- KPIs -->
+<div class="kpi-grid">
+  <div class="kpi">
+    <div class="kpi-num">~70</div>
+    <div class="kpi-label">UGV / NRK manufacturers<br>active in Ukraine (2026)</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-num">2,000</div>
+    <div class="kpi-label">UGVs / month needed<br>(frontline demand estimate)</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-num green">50,000</div>
+    <div class="kpi-label">UGVs contracted by Zelensky<br>for 2026 (target)</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-num orange">10 : 1</div>
+    <div class="kpi-label">Demand vs. industry output<br>supply gap (UGVs, 2026)</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-num">$30–40K</div>
+    <div class="kpi-label">Unit cost, logistics-class NRK<br>(vs. $300–1,500 for FPV)</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-num green">30 → 300 t</div>
+    <div class="kpi-label">UGV logistics / month —<br>1 brigade, Jan 2025 → Jan 2026 (10×)</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-num orange">~70%</div>
+    <div class="kpi-label">UGV purchases still<br>self-funded by the troops</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-num">5% → 20%</div>
+    <div class="kpi-label">Public recognition of the<br>term "NRK" (year-over-year)</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-num red">~20 km</div>
+    <div class="kpi-label">"Kill zone" — band up to ~20 km from the contact line where FPV saturation makes manned transport non-survivable; resupply only on foot or by NRK</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-num">1 : 1</div>
+    <div class="kpi-label">One operator runs one platform — scaling the NRK fleet needs proportionally more trained operators; autonomous swarms (1 operator → many) remain aspirational</div>
+  </div>
+</div>
+
+<!-- TIMELINE -->
+<div class="section">
+  <h2>Historical Timeline — Ukrainian Unmanned Systems (2014–2026)</h2>
+  <div class="tl-scroll">
+    <div class="tl-track">
+      <div class="tl-line"></div>
+
+      <div class="tl-item">
+        <div class="tl-dot key"></div>
+        <div class="tl-date">2018–19</div>
+        <div class="tl-text">Bayraktar TB2 contract signed; first deliveries — high-risk purchase, no combat proof yet</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot key"></div>
+        <div class="tl-date">Oct 2021</div>
+        <div class="tl-text">First Bayraktar combat strike (Grad MLRS, Donbas). Platform validated; Russian planners reassess.</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot invasion"></div>
+        <div class="tl-date">Feb 2022</div>
+        <div class="tl-text">Full-scale invasion. Bayraktar strikes Russian armor columns; becomes global symbol. Russian EW/AD adapts within weeks.</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot sbo"></div>
+        <div class="tl-date">Aug 2022</div>
+        <div class="tl-text">Армія Дронів (Army of Drones) launched by Fedorov — first structured state FPV mass procurement program</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot key"></div>
+        <div class="tl-date">Sep 2022</div>
+        <div class="tl-text">Russia deploys Shahed-136 / Geran-2 at scale. Ukraine develops mobile fire groups (MFGs) as first counter.</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot sbo"></div>
+        <div class="tl-date">2023</div>
+        <div class="tl-text">DOT-Chain marketplace live; FPV production scales (100K+ /yr); Blyskavka / interceptor R&D begins; E-points incentive system</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot ugv"></div>
+        <div class="tl-date">Apr 2024</div>
+        <div class="tl-text">3rd Assault Brigade (Azov) deploys first combat-ready UGV — improvised in 3 days. 6-day casevac/supply op proves the concept.</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot sbo"></div>
+        <div class="tl-date">2024</div>
+        <div class="tl-text">SBS (Unmanned Systems Forces) formally established as separate branch. Regimental / battalion structure. NRK enter operational service.</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot ugv"></div>
+        <div class="tl-date">Sum. 2025</div>
+        <div class="tl-text">NC13 'first robotic assault': 4 NRK kamikaze breach enemy bunker; survivors surrender. Zelensky announcement.</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot key"></div>
+        <div class="tl-date">Sum. 2025</div>
+        <div class="tl-text">Structural misstep: NRK companies abolished, then reinstated — "disbelief" in the capability costs ~1.5 years of lost time (Stark, 3rd Corps)</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot key"></div>
+        <div class="tl-date">2025</div>
+        <div class="tl-text">FPV ~2M+ /yr; fiber-optic FPV enters use; Shahed-interceptor drones fielded at scale (e.g. Blyskavka — Viriy; Sting). NC13 — the pioneer strike-UGV company — records 63 kamikaze strikes in one month</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot ugv"></div>
+        <div class="tl-date">Jan 2025 → Jan 2026</div>
+        <div class="tl-text">Logistics leap: one brigade hauls ~30 t of UGV cargo (Jan 2025) → ~300 t in a single month (Jan 2026) — 10× in one year</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot ugv"></div>
+        <div class="tl-date">Feb 2026</div>
+        <div class="tl-text">UGVs listed on DOT-Chain; ~70 manufacturers; skepticism fully reversed; VAT deadlock freezes AOZ procurement</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot ugv"></div>
+        <div class="tl-date">2026</div>
+        <div class="tl-text">50,000 UGV annual target; 3rd Corps projects UGV as branch of service; Makar (commander of NC13, the strike-UGV company — not to be confused with "Madyar"/Brovdi, head of SBS): "Give me 10,000 kamikaze and I will change the war."</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot key"></div>
+        <div class="tl-date">Jun 2026</div>
+        <div class="tl-text">Stark (founder, 3rd Corps NRK school): Ukraine leads the world in UGVs but has no single national authority owning the program ("no hetman for NRK") — urges an army-robotization coordination center. The export / joint-venture window is closing.</div>
+      </div>
+    </div>
+  </div>
+  <div class="tl-legend">
+    <span><div class="dot" style="background:#388bfd"></div> General milestone</span>
+    <span><div class="dot" style="background:#f78166"></div> Invasion / major inflection</span>
+    <span><div class="dot" style="background:#3fb950"></div> NRK / UGV milestone</span>
+    <span><div class="dot" style="background:#d2a8ff"></div> SBO / institutional</span>
+    <span><div class="dot" style="background:#ffa657"></div> Capability / technology</span>
+  </div>
+</div>
+
+<!-- SCALE CHARTS -->
+<div class="chart-grid">
+  <div class="chart-box">
+    <h3>FPV / Strike UAV Annual Production — Ukraine (estimated)</h3>
+    <canvas id="fpvChart"></canvas>
+  </div>
+  <div class="chart-box">
+    <h3>NRK / UGV Operational Scale — Ukraine (estimated)</h3>
+    <canvas id="ugvChart"></canvas>
+  </div>
+</div>
+
+<!-- BOTTOM: RADAR + TABLE -->
+<div class="bottom-grid">
+  <div class="chart-box">
+    <h3>NRK vs. FPV Drone — Mission Suitability</h3>
+    <canvas id="radarChart"></canvas>
+  </div>
+  <div class="chart-box">
+    <h3>NRK Executed-Mission Mix by Role (Stark, 2026)</h3>
+    <canvas id="pieChart"></canvas>
+  </div>
+</div>
+
+<!-- ADOPTION TABLE -->
+<div class="section" style="margin-top:20px">
+  <h2>Platform Adoption Speed — Volunteer Prototype → Corps Doctrine</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Platform class</th>
+        <th>First volunteer use</th>
+        <th>Unit doctrine</th>
+        <th>Branch-level scale</th>
+        <th>Time to maturity</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Consumer ISR quad</td>
+        <td>2014</td>
+        <td>2016</td>
+        <td>2020</td>
+        <td><span class="badge slow">~6 years</span></td>
+      </tr>
+      <tr>
+        <td>Bayraktar TB2 (MALE)</td>
+        <td>2021 (combat)</td>
+        <td>2022</td>
+        <td>Limited — attrition constrained</td>
+        <td><span class="badge na">—</span></td>
+      </tr>
+      <tr>
+        <td>FPV kamikaze</td>
+        <td>2022</td>
+        <td>2023</td>
+        <td>2024</td>
+        <td><span class="badge fast">~2 years</span></td>
+      </tr>
+      <tr>
+        <td>Dedicated interceptor drone</td>
+        <td>2023</td>
+        <td>2024</td>
+        <td>2025</td>
+        <td><span class="badge fast">~2 years</span></td>
+      </tr>
+      <tr>
+        <td>NRK — logistics / casevac</td>
+        <td>Apr 2024</td>
+        <td>Late 2024</td>
+        <td>2025–2026</td>
+        <td><span class="badge fast">~18 months</span></td>
+      </tr>
+      <tr>
+        <td>NRK — kamikaze / strike</td>
+        <td>2024</td>
+        <td>2025</td>
+        <td>Scaling 2026</td>
+        <td><span class="badge med">~24 months</span></td>
+      </tr>
+      <tr>
+        <td>Fiber-optic FPV</td>
+        <td>2024–2025</td>
+        <td>2025</td>
+        <td>In progress</td>
+        <td><span class="badge open">Still maturing</span></td>
+      </tr>
+      <tr>
+        <td>Autonomous swarms</td>
+        <td>—</td>
+        <td>—</td>
+        <td>Aspirational</td>
+        <td><span class="badge na">Unresolved</span></td>
+      </tr>
+    </tbody>
+  </table>
+  <p style="font-size:0.78em;color:#8b949e;margin:12px 0 0;">
+    <strong style="color:#c9d1d9;">Ground-robot (NRK) generations &amp; range — per "Stark", Jun 2026:</strong> a typical combat NRK (not FPV) — gen-1 (2024) ≈ $10K; gen-2 ≈ ₴1M (~$24K) — better drivetrain, digital comms, and the minimum required drive range rose from <strong>20 km to 40 km</strong>. Starlink moves the control point tens of km back, but the platform must still be physically delivered ~15 km to the mission point.
+  </p>
+</div>
+
+<footer>
+  Sources: based on publicly available interviews — <strong>Stark/DOU DefTech (2026-06)</strong> · <strong>Ara/SBS — NRK operator (2025-11)</strong> · Kuznets/Meduza (2026-04) · Trio Commanders 3rd Corps (2026-02 &amp; 04) · Malkush/Spetsvypusk (2025-04) · Ostapchuk/Ratel (2026-03) · Babenko/Viriy (2025-09) · Zhumadilov/Dozbroji (2026-02) · Flash/Radionov (2026-02).
+  Production estimates are approximations synthesised from multiple sources; UGV figures reflect contracted targets, not independently verified output. Operator testimony — not audited.
+</footer>
+
+<script>
+  const GRID_COLOR = '#21262d';
+  const TICK_COLOR = '#8b949e';
+  const baseOpts = {
+    responsive: true,
+    plugins: { legend: { labels: { color: '#c9d1d9', font: { size: 11 } } } },
+    scales: {
+      x: { ticks: { color: TICK_COLOR }, grid: { color: GRID_COLOR } },
+      y: { ticks: { color: TICK_COLOR }, grid: { color: GRID_COLOR } }
+    }
+  };
+
+  /* FPV production */
+  new Chart(document.getElementById('fpvChart'), {
+    type: 'bar',
+    data: {
+      labels: ['2022', '2023', '2024', '2025', '2026 (proj.)'],
+      datasets: [{
+        label: 'FPV/strike UAV (units/year)',
+        data: [150000, 500000, 1200000, 2000000, 3500000],
+        backgroundColor: ['#1f4e8c','#1f6feb','#388bfd','#58a6ff','#79c0ff'],
+        borderRadius: 4
+      }]
+    },
+    options: {
+      ...baseOpts,
+      plugins: {
+        ...baseOpts.plugins,
+        tooltip: { callbacks: { label: c => `~${c.raw.toLocaleString()} units (est.)` } }
+      }
+    }
+  });
+
+  /* UGV scale */
+  new Chart(document.getElementById('ugvChart'), {
+    type: 'bar',
+    data: {
+      labels: ['2023', '2024', '2025', '2026 (target)'],
+      datasets: [{
+        label: 'NRK/UGV — operational / contracted',
+        data: [20, 300, 3000, 50000],
+        backgroundColor: ['#196c2e','#2ea043','#3fb950','#56d364'],
+        borderRadius: 4
+      }]
+    },
+    options: {
+      ...baseOpts,
+      plugins: {
+        ...baseOpts.plugins,
+        tooltip: { callbacks: { label: c => `~${c.raw.toLocaleString()} units (est.)` } }
+      }
+    }
+  });
+
+  /* Radar */
+  new Chart(document.getElementById('radarChart'), {
+    type: 'radar',
+    data: {
+      labels: ['Direct fires', 'Supply delivery\n(10–15 km)', 'Casevac', 'Mine ops', 'C2 ease', 'Cost efficiency'],
+      datasets: [
+        {
+          label: 'FPV Drone',
+          data: [95, 5, 5, 5, 90, 95],
+          backgroundColor: 'rgba(88,166,255,0.15)',
+          borderColor: '#58a6ff',
+          pointBackgroundColor: '#58a6ff',
+          pointRadius: 4
+        },
+        {
+          label: 'NRK / UGV',
+          data: [35, 95, 95, 90, 45, 20],
+          backgroundColor: 'rgba(63,185,80,0.15)',
+          borderColor: '#3fb950',
+          pointBackgroundColor: '#3fb950',
+          pointRadius: 4
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { labels: { color: '#c9d1d9', font: { size: 11 } } } },
+      scales: {
+        r: {
+          min: 0, max: 100,
+          ticks: { color: '#8b949e', backdropColor: 'transparent', stepSize: 25 },
+          grid: { color: '#30363d' },
+          pointLabels: { color: '#c9d1d9', font: { size: 10 } }
+        }
+      }
+    }
+  });
+
+  /* Pie — NRK role demand */
+  new Chart(document.getElementById('pieChart'), {
+    type: 'doughnut',
+    data: {
+      labels: ['Logistics & Evacuation', 'Engineering (mining, obstacles)', 'Combat (kamikaze + turreted)'],
+      datasets: [{
+        data: [95, 3, 2],
+        backgroundColor: ['#58a6ff','#3fb950','#f78166'],
+        borderColor: '#0d1117',
+        borderWidth: 3,
+        hoverOffset: 8
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { position: 'bottom', labels: { color: '#c9d1d9', font: { size: 11 }, padding: 14 } },
+        tooltip: { callbacks: { label: c => ` ${c.label}: ${c.raw}% of missions` } }
+      }
+    }
+  });
+</script>
+</body>
+</html>
